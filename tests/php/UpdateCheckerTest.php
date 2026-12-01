@@ -51,4 +51,22 @@ class UpdateCheckerTest extends TestCase {
             'The asset filter must match the pikari-team-vX.Y.Z.zip name that release.yml builds.'
         );
     }
+
+    /**
+     * PUC moves PucFactory to a new namespace with every major version (v5 to v6
+     * in 6.0). Naming one the installed package doesn't ship is a fatal Error on
+     * every request, and it disables the channel that would deliver the fix. The
+     * other tests only read the source, so this one resolves the class for real.
+     */
+    public function test_referenced_factory_class_exists_in_the_installed_package(): void {
+        $this->assertSame(
+            1,
+            preg_match( '/(\\\\YahnisElsts\\\\PluginUpdateChecker\\\\\w+\\\\PucFactory)::/', $this->get_plugin_source(), $matches ),
+            'Could not find the PucFactory reference in the main plugin file.'
+        );
+        $this->assertTrue(
+            class_exists( $matches[1] ),
+            $matches[1] . ' does not exist in the installed plugin-update-checker.'
+        );
+    }
 }
