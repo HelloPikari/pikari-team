@@ -40,12 +40,14 @@ describe( 'card.css', () => {
 
 	it( 'lays out each contact link as a label/value row', () => {
 		const link = document.querySelector( '.pikari-team-card__contact-link' );
+		// A colour no UA stylesheet uses, so only inheritance can produce it.
+		link.parentElement.style.color = 'rgb(1, 2, 3)';
 		const style = getComputedStyle( link );
 
 		expect( style.display ).toBe( 'flex' );
 		expect( style.justifyContent ).toBe( 'space-between' );
 		expect( style.textDecoration ).toBe( 'none' );
-		expect( style.color ).toBe( 'inherit' );
+		expect( style.color ).toBe( 'rgb(1, 2, 3)' );
 	} );
 
 	it( 'gives the address row the same layout and inset as the contact rows', () => {
@@ -54,7 +56,7 @@ describe( 'card.css', () => {
 
 		expect( style.display ).toBe( 'flex' );
 		expect( style.justifyContent ).toBe( 'space-between' );
-		expect( style.paddingLeft ).toBe( '1.5rem' );
-		expect( style.paddingRight ).toBe( '1.5rem' );
+		expect( style.paddingLeft ).toBe( '24px' );
+		expect( style.paddingRight ).toBe( '24px' );
 	} );
 } );
