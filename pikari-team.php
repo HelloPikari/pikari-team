@@ -98,7 +98,7 @@ add_action( 'plugins_loaded', 'pikari_team_init' );
 /**
  * Check for plugin updates via GitHub releases.
  */
-$pikari_team_update_checker = \YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
+$pikari_team_update_checker = \YahnisElsts\PluginUpdateChecker\v6\PucFactory::buildUpdateChecker(
     'https://github.com/HelloPikari/pikari-team/',
     __FILE__,
     'pikari-team'
@@ -106,7 +106,7 @@ $pikari_team_update_checker = \YahnisElsts\PluginUpdateChecker\v5\PucFactory::bu
 $pikari_team_vcs_api = $pikari_team_update_checker->getVcsApi();
 $pikari_team_vcs_api->enableReleaseAssets(
     '/pikari-team.*\.zip/',
-    // The VCS API's minor-version namespace (e.g. v5p6) isn't guaranteed by
+    // The VCS API's minor-version namespace (e.g. v6p0) isn't guaranteed by
     // a `use` alias, so REQUIRE_RELEASE_ASSETS is read off the concrete
     // instance rather than hardcoded, to survive a plugin-update-checker
     // point release without silently falling back to PREFER_RELEASE_ASSETS.
