@@ -39,7 +39,7 @@
 		"@wordpress/e2e-test-utils-playwright": "^3.5.1",
 		"@wordpress/env": "^10.39.0",
 		"@wordpress/scripts": "^36.1.0",
-		"globals": "^17.15.0",
+		"globals": "^17.15.1",
 		"husky": "latest",
 		"jsdom": "^31.3.0",
 		"lint-staged": "latest",
